@@ -1,0 +1,43 @@
+# CI: on a clean Linux machine, install the project exactly as uv.lock says,
+# then run the same checks you run locally. A red X here blocks the merge.
+name: CI
+
+on:
+  push:
+    branches: [main]  # after every merge into main
+  pull_request:       # on every PR, and on every new push to a PR's branch
+
+# A newer push to the same branch cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read  # the job only needs to read the code
+
+jobs:
+  checks:
+    name: lint, types, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2  # also caches downloaded packages between runs
+
+      - name: Install the project and dev tools
+        run: uv sync --locked  # fails if uv.lock is out of date with pyproject.toml
+
+      - name: Lint (ruff check)
+        run: uv run ruff check .
+
+      - name: Format (ruff format --check)
+        run: uv run ruff format --check .
+
+      - name: Types (mypy)
+        run: uv run mypy
+
+      - name: Tests (pytest)
+        run: uv run pytest -q

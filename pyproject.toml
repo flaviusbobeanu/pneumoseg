@@ -4,7 +4,14 @@ version = "0.1.0"
 description = "Pneumothorax segmentation on chest X-ray DICOMs (research prototype, not a medical device)."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "pydicom>=3.0.2",
+]
+
+[project.scripts]
+pneumoseg = "pneumoseg.cli:main"
 
 [dependency-groups]
 dev = [

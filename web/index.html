@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pneumoseg · pneumothorax segmentation on chest X-rays</title>
+  <meta name="description" content="Research prototype that segments possible pneumothorax on chest X-ray DICOMs and reports a calibrated probability. Not a medical device.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="banner" role="note">
+    <strong>Research prototype, not a medical device.</strong> Not for diagnosis or clinical use.
+  </p>
+
+  <main>
+    <header>
+      <h1>Pneumoseg</h1>
+      <p class="lead">Pneumothorax segmentation on chest X-rays, with a probability you can trust.</p>
+    </header>
+
+    <section>
+      <h2>What it is</h2>
+      <p>
+        Pneumoseg takes a chest X-ray in DICOM format, marks the regions where a
+        pneumothorax (collapsed lung) may be, and reports a <em>calibrated</em>
+        probability: when it says 0.8, it should be right about 8 times out of 10.
+        The model is trained on the public SIIM-ACR dataset and checked on images
+        from a different hospital (CheXlocalize). Results are saved as standard
+        DICOM SEG and SR objects that open in any DICOM viewer, and the original
+        image is never modified.
+      </p>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span>Read</span> the DICOM pixels, read-only.</li>
+        <li><span>Normalise</span> them: Modality LUT, windowing, MONOCHROME1.</li>
+        <li><span>Segment</span> with a U-Net: one mask per image.</li>
+        <li><span>Calibrate</span> the image-level score into a probability.</li>
+        <li><span>Export</span> the mask and the score as DICOM SEG and SR.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Demo</h2>
+      <p class="soon">Coming soon: a few preloaded public cases you can click through, with the mask drawn on the image.</p>
+    </section>
+
+    <p class="actions">
+      <a class="button" href="https://github.com/flaviusbobeanu/pneumoseg">Code on GitHub</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>A personal research and portfolio project. No patient data is collected by this page.</p>
+  </footer>
+</body>
+</html>

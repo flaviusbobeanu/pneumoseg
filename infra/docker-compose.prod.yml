@@ -1,0 +1,14 @@
+# Compose file for the server. CD copies it to ~/pneumoseg/docker-compose.yml.
+#
+# Unlike the docker-compose.yml in the repo root, nothing is built here: the server
+# pulls a finished image from GHCR. Which version runs is set by IMAGE_TAG in
+# ~/pneumoseg/.env (written by CD).
+#
+# Roll back by hand on the server:
+#   cd ~/pneumoseg && echo IMAGE_TAG=sha-<older commit> > .env && docker compose up -d
+services:
+  api:
+    image: ghcr.io/flaviusbobeanu/pneumoseg-api:${IMAGE_TAG:-latest}
+    ports:
+      - "80:8000"  # M1: the API answers on plain HTTP port 80. Caddy and HTTPS come later.
+    restart: unless-stopped

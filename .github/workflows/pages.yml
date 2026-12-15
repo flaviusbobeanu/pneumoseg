@@ -1,0 +1,47 @@
+# Publish the static site in web/ to GitHub Pages.
+# It runs after every merge into main that changes web/ (or this file),
+# and can also be started by hand from the Actions tab.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+# Pages needs to receive the upload (pages: write) and to prove
+# which workflow sent it (id-token: write). Nothing else.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never two deploys at once; a newer one waits instead of cancelling a half-finished deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload web/ as the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

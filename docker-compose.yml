@@ -1,0 +1,11 @@
+# Start the API locally: docker compose up --build
+# Then open http://localhost:8000/health
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    image: pneumoseg-api
+    ports:
+      - "8000:8000"  # laptop port : container port
+    restart: unless-stopped

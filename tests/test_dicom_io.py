@@ -1,5 +1,6 @@
 """Step 1: reading a DICOM file."""
 
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,12 @@ def test_reads_a_grayscale_dicom_as_2d_float() -> None:
     assert image.shape == (128, 128)
     assert image.dtype == np.float32
     assert image.max() > image.min()  # real pixel values, not a blank image
+
+
+def test_reads_from_an_open_binary_file() -> None:
+    with open(examples.get_path("ct"), "rb") as f:
+        image = read_pixels(BytesIO(f.read()))  # like an HTTP upload held in memory
+    assert image.shape == (128, 128)
 
 
 def test_rejects_a_color_image() -> None:

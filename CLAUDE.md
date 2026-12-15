@@ -17,12 +17,14 @@ missing, say so and ask; don't guess the task.
 - Format: `uv run ruff format .`
 - Types: `uv run mypy`
 - All commit hooks on every file: `uv run pre-commit run --all-files`
+- API locally: `uv run uvicorn pneumoseg.api:app --reload` (docs at http://localhost:8000/docs)
+- API in Docker: `docker compose up --build`
 - Add a dependency: `uv add <pkg>` (dev tool: `uv add --dev <pkg>`). Never `pip install`.
 
 ## Layout
 
 - `src/pneumoseg/`: the Python package. `tests/`: pytest tests.
-- `ml/`: notebooks and training configs. `services/`: API. `web/`: site. `infra/`: deploy.
+- `ml/`: notebooks and training configs. `services/`: Dockerfiles (API code is `src/pneumoseg/api.py`). `web/`: site. `infra/`: deploy.
 - `docs/adr/`: decisions. `docs/tasks/`: one file per issue.
 
 ## Rules

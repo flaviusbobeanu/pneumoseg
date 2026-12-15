@@ -1,0 +1,11 @@
+# Files Docker never copies into the image: smaller, faster builds,
+# and patient data can never end up inside an image.
+.git
+.venv
+data
+**/__pycache__
+.mypy_cache
+.pytest_cache
+.ruff_cache
+*.dcm
+*.png

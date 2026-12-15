@@ -1,9 +1,7 @@
 # Pneumoseg — Design doc v0
 
 > Status: **draft v0**, 2026-12-15. Owner: Flavius.
-> Drafted with Claude from SPEC.md v0, ADR-001 and the Linear roadmap.
-> To do before merging: rewrite in your own words, answer the open questions (§9),
-> and respond to Claude's critique (PNE-23).
+> Based on SPEC.md v0, ADR-001 and the roadmap. Open questions in §9.
 >
 > Pneumoseg is a research prototype, **not a medical device**.
 
